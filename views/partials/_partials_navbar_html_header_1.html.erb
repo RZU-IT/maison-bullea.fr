@@ -1,0 +1,37 @@
+<header class="navbar" id="navbar">
+      <a class="brand" href="index.html#top" aria-label="<%= RzuEditorial::TEXT[:accueil_maison_bullea] %>">
+        <span class="brand-flower" aria-hidden="true">✿</span>
+        <%= RzuEditorial::TEXT[:maison_bullea] %>
+      </a>
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="<%= RzuEditorial::TEXT[:ouvrir_le_menu] %>"
+        aria-controls="navLinks"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="<%= RzuEditorial::TEXT[:navigation_principale] %>">
+        <a href="index.html#histoire"><%= RzuEditorial::TEXT[:qui_sommes_nous_2] %></a>
+        <a href="index.html#panorama"><%= RzuEditorial::TEXT[:galerie] %></a>
+        <a href="index.html#services"><%= RzuEditorial::TEXT[:services] %></a>
+        <a href="boutique.html" class="nav-shop-link" aria-label="<%= RzuEditorial::TEXT[:boutique] %>">
+          <span class="nav-shop-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M7 9V7a5 5 0 0 1 10 0v2" />
+              <path d="M5.5 8.5h13l1 11H4.5l1-11Z" /></svg
+          ></span>
+          <span class="nav-label"><%= RzuEditorial::TEXT[:boutique] %></span>
+        </a>
+        <a href="index.html#contact" class="pill nav-contact-link" aria-label="<%= RzuEditorial::TEXT[:contact] %>">
+          <span class="nav-contact-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4.5 6.5h15v11h-15z" />
+              <path d="m5 7 7 6 7-6" /></svg
+          ></span>
+          <span class="nav-label"><%= RzuEditorial::TEXT[:contact] %></span>
+        </a>
+      </nav>
+    </header>

@@ -1,3 +1,12 @@
+@keyframes brand-flower-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+body.intro-active .brand-flower,
+.in-hero:not(.menu-open) .brand-flower { animation-play-state: paused; }
+
 .navbar {
   position: fixed;
   top: 18px;
@@ -9,22 +18,26 @@
   align-items: center;
   justify-content: space-between;
   padding-inline: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--color-rgba-255-255-255-0-7-25e335);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
-  box-shadow: var(--shadow);
+  background: var(--color-rgba-255-255-255-0-68-02516d);
   backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+  transition: transform .42s var(--ease-out), opacity .24s, visibility 0s;
   transform: translateX(-50%);
 }
 
-body.intro-active .navbar {
+body.intro-active .navbar,
+.in-hero:not(.menu-open) .navbar {
+  transform: translate(-50%, -145%);
+  transition-delay: 0s, 0s, .42s;
   opacity: 0;
   pointer-events: none;
   visibility: hidden;
 }
 
 .navbar.solid {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-rgba-255-255-255-0-9-0e8825);
 }
 
 .brand {
@@ -39,10 +52,10 @@ body.intro-active .navbar {
   color: var(--pink-strong);
   font-size: 1.35rem;
   line-height: 1;
-  filter: drop-shadow(0 0 8px #ffd1e8);
+  filter: drop-shadow(0 0 8px var(--color-ffd1e8-370c94));
   place-items: center;
   transform-origin: center;
-  animation: brand-flower-spin 8s linear infinite;
+  animation: brand-flower-spin var(--duration-8s-a5da98) linear infinite;
 }
 
 .nav-links {
@@ -56,11 +69,11 @@ body.intro-active .navbar {
 .nav-links a {
   padding: 10px 0;
   transition:
-    color 0.16s ease,
-    transform 0.2s var(--ease-out),
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.2s ease;
+    color var(--duration-0-16s-bb5886) ease,
+    transform var(--duration-0-2s-ac0c05) var(--ease-out),
+    background-color var(--duration-0-16s-bb5886) ease,
+    border-color var(--duration-0-16s-bb5886) ease,
+    box-shadow var(--duration-0-2s-ac0c05) ease;
 }
 
 .nav-links a:hover,
@@ -74,7 +87,7 @@ body.intro-active .navbar {
   border-radius: 999px;
   background: var(--white);
   color: var(--nav-ink);
-  box-shadow: 0 10px 25px rgba(255, 127, 189, 0.18);
+  box-shadow: 0 10px 25px var(--color-rgba-255-127-189-0-18-133119);
 }
 
 .hamburger {
@@ -95,8 +108,8 @@ body.intro-active .navbar {
   border-radius: 9px;
   background: var(--ink);
   transition:
-    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.4s ease;
+    transform var(--duration-0-4s-82555d) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity var(--duration-0-4s-82555d) ease;
 }
 
 .hamburger.active span:nth-child(1) {
@@ -116,7 +129,7 @@ body.intro-active .navbar {
 .nav-links .pill:focus-visible {
   background: var(--white);
   color: var(--pink-strong);
-  box-shadow: 0 14px 32px rgba(255, 127, 189, 0.24);
+  box-shadow: 0 14px 32px var(--color-rgba-255-127-189-0-24-a52a63);
 }
 
 .nav-shop-link,

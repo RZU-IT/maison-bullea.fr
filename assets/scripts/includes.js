@@ -1,3 +1,5 @@
+// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
+
 (async function () {
   const slots = document.querySelectorAll("[data-include]");
 

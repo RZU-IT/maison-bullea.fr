@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="fr">
   <head>
+<link rel="stylesheet" href="assets/styles/root.css?v=perf1">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#fff0f7" />
     <link rel="icon" href="assets/images/savon_nuage_rose_web.jpg" type="image/jpeg" />
     <title>Boutique — Maison Bulléa</title>
@@ -51,33 +52,61 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/styles/base.css?v=2" />
-    <link rel="stylesheet" href="assets/styles/navigation.css" />
-    <link rel="stylesheet" href="assets/styles/hero.css" />
-    <link rel="stylesheet" href="assets/styles/histoire.css" />
-    <link rel="stylesheet" href="assets/styles/panorama.css?v=2" />
-    <link rel="stylesheet" href="assets/styles/produits.css" />
-    <link rel="stylesheet" href="assets/styles/services.css" />
-    <link rel="stylesheet" href="assets/styles/contact.css" />
-    <link rel="stylesheet" href="assets/styles/boutique.css?v=8" />
-    <link rel="stylesheet" href="assets/styles/footer.css" />
-    <link rel="stylesheet" href="assets/styles/intro.css" />
-    <link rel="stylesheet" href="assets/styles/responsive.css" />
-  </head>
+    <link rel="stylesheet" href="assets/styles/base.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/navigation.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/boutique.css?v=5" />
+    <link rel="stylesheet" href="assets/styles/footer.css?v=3" />
+    <link rel="stylesheet" href="assets/styles/responsive.css?v=7" />
+  <link rel="stylesheet" href="assets/styles/section-entry.css?v=20261127-entry1">
+<script src="assets/scripts/section-entry.js?v=perf1" defer></script>
+</head>
   <body>
     <a class="skip-link" href="#main-content">Aller au contenu</a>
     <canvas id="bubble-canvas" aria-hidden="true"></canvas>
 
-    <div data-include="partials/navbar.html"></div>
+    <header class="navbar" id="navbar">
+      <a class="brand" href="index.html#top" aria-label="Accueil Maison Bulléa">
+        <span class="brand-flower" aria-hidden="true">✿</span>
+        Maison Bulléa
+      </a>
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-controls="navLinks"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html#histoire">Qui sommes-nous</a>
+        <a href="index.html#panorama">Galerie</a>
+        <a href="index.html#services">Services</a>
+        <a href="boutique.html" class="nav-shop-link" aria-label="Boutique">
+          <span class="nav-shop-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M7 9V7a5 5 0 0 1 10 0v2" />
+              <path d="M5.5 8.5h13l1 11H4.5l1-11Z" /></svg
+          ></span>
+          <span class="nav-label">Boutique</span>
+        </a>
+        <a href="index.html#contact" class="pill nav-contact-link" aria-label="Contact">
+          <span class="nav-contact-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4.5 6.5h15v11h-15z" />
+              <path d="m5 7 7 6 7-6" /></svg
+          ></span>
+          <span class="nav-label">Contact</span>
+        </a>
+      </nav>
+    </header>
 
     <main class="shop-main" id="main-content" tabindex="-1">
       <section class="section shop-hero reveal">
-        <p class="eyebrow">Fausse boutique intégrée</p>
-        <h1>Six savons extravagants, bio et faits main.</h1>
+        <h1>Nos savons</h1>
         <p class="lead">
-          Découvrez notre collection de savons artisanaux biologiques, fabriqués
-          avec soin à partir d’ingrédients naturels sélectionnés pour leur
-          qualité et leurs bienfaits.
+          Découvrez notre collection de savons artisanaux biologiques, fabriqués avec soin à partir d’ingrédients naturels sélectionnés pour leur qualité et leurs bienfaits.
         </p>
       </section>
       <section
@@ -124,12 +153,48 @@
       </div>
     </div>
 
-    <div data-include="partials/footer.html"></div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Maison Bulléa</strong>
+          <p>Savonnerie artisanale à Agen. Site de démonstration.</p>
+        </div>
+        <nav aria-label="Navigation secondaire">
+          <a href="index.html#histoire">Histoire</a>
+          <a href="index.html#panorama">Atelier</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <div class="footer-credit">
+          <span>Site imaginé et intégré par</span>
+          <a
+            href="https://rzu-informatique.fr"
+            aria-label="Site de Rzu Informatique"
+            >Rzu-Informatique</a
+          >
+        </div>
+      </div>
+      <p class="footer-bottom">
+        <span>© <span data-copyright-year>2026</span> Maison Bulléa · Démonstration GitHub Pages</span>
+        <a
+          class="footer-replay"
+          href="index.html?intro=1"
+          aria-label="Revoir la maison"
+          title="Revoir la maison"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 11.5 12 5l8 6.5" />
+            <path d="M6.5 10.5V20h11v-9.5" />
+            <path d="M10 20v-5h4v5" />
+          </svg>
+        </a>
+      </p>
+    </footer>
 
-    <script src="assets/scripts/includes.js"></script>
-    <script src="assets/scripts/app.js?v=2"></script>
+    <script src="assets/scripts/app.js?v=perf1"></script>
 
-  </body>
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
 </html>
 
 <!-- Copyright RZU Informatique -->

@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="fr">
   <head>
+<link rel="stylesheet" href="assets/styles/root.css?v=perf1">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#fff0f7" />
     <link rel="icon" href="assets/images/savon_nuage_rose_web.jpg" type="image/jpeg" />
     <title>Maison Bulléa — Savons artisanaux à Agen</title>
@@ -54,20 +55,21 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/styles/base.css?v=2" />
-    <link rel="stylesheet" href="assets/styles/navigation.css" />
-    <link rel="stylesheet" href="assets/styles/hero.css" />
-    <link rel="stylesheet" href="assets/styles/histoire.css" />
-    <link rel="stylesheet" href="assets/styles/panorama.css?v=2" />
-    <link rel="stylesheet" href="assets/styles/produits.css" />
-    <link rel="stylesheet" href="assets/styles/services.css" />
-    <link rel="stylesheet" href="assets/styles/contact.css" />
-    <link rel="stylesheet" href="assets/styles/boutique.css?v=2" />
-    <link rel="stylesheet" href="assets/styles/footer.css" />
-    <link rel="stylesheet" href="assets/styles/intro.css" />
-    <link rel="stylesheet" href="assets/styles/responsive.css" />
-  </head>
-  <body class="intro-active">
+    <link rel="stylesheet" href="assets/styles/base.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/navigation.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/hero.css?v=5" />
+    <link rel="stylesheet" href="assets/styles/histoire.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/panorama.css?v=3" />
+    <link rel="stylesheet" href="assets/styles/produits.css?v=7" />
+    <link rel="stylesheet" href="assets/styles/services.css?v=3" />
+    <link rel="stylesheet" href="assets/styles/contact.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/footer.css?v=3" />
+    <link rel="stylesheet" href="assets/styles/intro.css?v=perf1" />
+    <link rel="stylesheet" href="assets/styles/responsive.css?v=7" />
+  <link rel="stylesheet" href="assets/styles/section-entry.css?v=20261127-entry1">
+<script src="assets/scripts/section-entry.js?v=perf1" defer></script>
+</head>
+  <body class="intro-active in-hero">
     <a class="skip-link" href="#main-content">Aller au contenu</a>
     <canvas id="bubble-canvas" aria-hidden="true"></canvas>
 
@@ -85,11 +87,8 @@
       </div>
       <div class="classic-sparkles" aria-hidden="true"></div>
       <div class="intro-card">
-        <p class="eyebrow">Bienvenue chez</p>
         <p class="intro-title" id="introTitle">Maison Bulléa</p>
-        <p>
-          Une petite savonnerie artisanale, colorée et bio, imaginée à Agen.
-        </p>
+        <p class="intro-description">Une petite savonnerie artisanale, colorée et bio, imaginée à Agen.</p>
         <button
           class="house"
           id="enterSite"
@@ -104,65 +103,70 @@
             <span class="door"></span>
           </span>
         </button>
-        <span class="hint">Clique sur la porte pour entrer</span>
       </div>
     </div>
 
-    <div data-include="partials/navbar.html"></div>
+    <header class="navbar" id="navbar">
+      <a class="brand" href="index.html#top" aria-label="Accueil Maison Bulléa">
+        <span class="brand-flower" aria-hidden="true">✿</span>
+        Maison Bulléa
+      </a>
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Ouvrir le menu"
+        aria-controls="navLinks"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="index.html#histoire">Qui sommes-nous</a>
+        <a href="index.html#panorama">Galerie</a>
+        <a href="index.html#services">Services</a>
+        <a href="boutique.html" class="nav-shop-link" aria-label="Boutique">
+          <span class="nav-shop-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M7 9V7a5 5 0 0 1 10 0v2" />
+              <path d="M5.5 8.5h13l1 11H4.5l1-11Z" /></svg
+          ></span>
+          <span class="nav-label">Boutique</span>
+        </a>
+        <a href="index.html#contact" class="pill nav-contact-link" aria-label="Contact">
+          <span class="nav-contact-icon" aria-hidden="true"
+            ><svg viewBox="0 0 24 24" focusable="false">
+              <path d="M4.5 6.5h15v11h-15z" />
+              <path d="m5 7 7 6 7-6" /></svg
+          ></span>
+          <span class="nav-label">Contact</span>
+        </a>
+      </nav>
+    </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="hero section" id="top" tabindex="-1">
-        <div class="hero-copy reveal">
-          <div class="hero-badge">Fait main à Agen</div>
-          <h1 class="hero-title">L'art du savon<br /><em>artisanal bio</em></h1>
-          <p class="hero-desc">
-            Des savons créés avec amour, des ingrédients naturels sélectionnés
-            avec soin, pour prendre soin de vous et de la planète.
-          </p>
-          <div class="hero-btns">
-            <a href="boutique.html" class="btn-primary"
-              >Découvrir la boutique</a
-            >
-            <a href="#histoire" class="btn-secondary">Notre histoire</a>
-          </div>
-          <div class="hero-stats" aria-label="Valeurs de Maison Bulléa">
-            <div class="stat">
-              <span class="stat-num">100%</span
-              ><span class="stat-label">Bio</span>
-            </div>
-            <span class="stat-sep" aria-hidden="true">·</span>
-            <div class="stat">
-              <span class="stat-num">Fait</span
-              ><span class="stat-label">Main</span>
-            </div>
-            <span class="stat-sep" aria-hidden="true">·</span>
-            <div class="stat">
-              <span class="stat-num">Agen</span
-              ><span class="stat-label">Lot-et-Garonne</span>
-            </div>
-          </div>
-        </div>
-        <div class="scroll-indicator" aria-hidden="true">
-          <div class="scroll-dot"></div>
-          <span>Découvrir</span>
+      <section class="section hero" id="top" tabindex="-1">
+        <h1 class="hero-title reveal">
+          Maison Bulléa
+          <span>L’art du <em>savon</em></span>
+        </h1>
+        <div class="hero-btns reveal">
+          <a href="boutique.html" class="btn btn-primary">Boutique</a>
+          <a href="#histoire" class="btn btn-secondary">Notre histoire</a>
         </div>
       </section>
 
+
       <section class="section split" id="histoire">
+        <p class="soap-intro reveal">Des savons créés avec amour, des ingrédients naturels sélectionnés avec soin, pour prendre soin de vous et de la planète.</p>
         <div class="photo-card reveal" aria-hidden="true">
-          <div class="artisan-illustration">
-            <div class="bowl"></div>
-            <div class="spoon"></div>
-            <div class="tiny-soap one"></div>
-            <div class="tiny-soap two"></div>
-          </div>
+          <img class="artisan-illustration" src="assets/images/savon-fleuri-bullea.svg"
+               width="360" height="264" alt="" />
         </div>
         <div class="reveal">
-          <p class="eyebrow">Qui sommes-nous ?</p>
-          <h2>Des savons façonnés à Agen.</h2>
+          <h2>La savonnerie</h2>
           <p>
-            Maison Bulléa est une marque de démonstration consacrée à des savons
-            artisanaux aux parfums naturels, fabriqués en petites séries.
+            Maison Bulléa est une marque de démonstration consacrée à des savons artisanaux aux parfums naturels, fabriqués en petites séries.
           </p>
           <div class="values" aria-label="Valeurs">
             <span><i class="mini-icon leaf" aria-hidden="true"></i>Bio</span>
@@ -179,8 +183,7 @@
 
       <section class="section" id="panorama">
         <div class="center reveal">
-          <p class="eyebrow">Galerie immersive</p>
-          <h2>L’atelier en un regard.</h2>
+          <h2>L’atelier</h2>
           <p id="panoramaHelp">
             Découvrez l’atelier de Maison Bulléa et l’authenticité de ses savons
             bio fabriqués à la main.
@@ -226,8 +229,7 @@
 
       <section class="section" id="produits">
         <div class="center reveal">
-          <p class="eyebrow">Produits vedettes</p>
-          <h2>Six savons à découvrir.</h2>
+          <h2>Nos coups de cœur</h2>
         </div>
         <div
           class="card-deck reveal"
@@ -235,36 +237,38 @@
           role="group"
           aria-label="Sélection de savons"
         >
-          <button
-            class="deck-card card-one active"
-            type="button"
-            aria-pressed="true"
-            data-title="Nuage de Rose"
-            data-text="Rose de Damas, argile blanche et karité bio. Une mousse douce, florale et rassurante."
-            data-img="assets/images/savon_nuage_rose_web.jpg"
-          >
-            <span>Nuage de Rose</span>
-          </button>
-          <button
-            class="deck-card card-two"
-            type="button"
-            aria-pressed="false"
-            data-title="Océan Turquoise"
-            data-text="Algues marines, sel de mer et coco vierge. Un savon frais avec une vraie énergie marine."
-            data-img="assets/images/savon_ocean_turquoise_web.jpg"
-          >
-            <span>Océan Turquoise</span>
-          </button>
-          <button
-            class="deck-card card-three"
-            type="button"
-            aria-pressed="false"
-            data-title="Perle d'Agen"
-            data-text="Miel local, huile de prune et reflets dorés. La carte signature du lot."
-            data-img="assets/images/savon_perle_agen_web.jpg"
-          >
-            <span>Perle d'Agen</span>
-          </button>
+          <div class="deck-hand">
+            <button
+              class="deck-card card-one active mobile-center"
+              type="button"
+              aria-pressed="true"
+              data-title="Nuage de Rose"
+              data-text="Rose de Damas, argile blanche et karité bio. Une mousse douce, florale et rassurante."
+              data-img="assets/images/savon_nuage_rose_web.jpg"
+            >
+              <span>Nuage de Rose</span>
+            </button>
+            <button
+              class="deck-card card-two mobile-right"
+              type="button"
+              aria-pressed="false"
+              data-title="Océan Turquoise"
+              data-text="Algues marines, sel de mer et coco vierge. Un savon frais avec une vraie énergie marine."
+              data-img="assets/images/savon_ocean_turquoise_web.jpg"
+            >
+              <span>Océan Turquoise</span>
+            </button>
+            <button
+              class="deck-card card-three mobile-left"
+              type="button"
+              aria-pressed="false"
+              data-title="Perle d'Agen"
+              data-text="Miel local, huile de prune et reflets dorés. La carte signature du lot."
+              data-img="assets/images/savon_perle_agen_web.jpg"
+            >
+              <span>Perle d'Agen</span>
+            </button>
+          </div>
           <article class="deck-preview" aria-live="polite">
             <img
               src="assets/images/savon_nuage_rose_web.jpg"
@@ -274,11 +278,9 @@
               id="deckPreviewImg"
             />
             <div>
-              <p class="eyebrow">Carte sortie du paquet</p>
               <h3 id="deckPreviewTitle">Nuage de Rose</h3>
               <p id="deckPreviewText">
-                Rose de Damas, argile blanche et karité bio. Une mousse douce,
-                florale et rassurante.
+                Rose de Damas, argile blanche et karité bio. Une mousse douce, florale et rassurante.
               </p>
             </div>
           </article>
@@ -287,13 +289,9 @@
 
       <section class="section services" id="services">
         <div class="reveal">
-          <p class="eyebrow">Nos services</p>
-          <h2>Créations sur mesure.</h2>
+          <h2>Sur mesure</h2>
           <p>
-            Maison Bulléa propose des savons artisanaux biologiques fabriqués à
-            la main, ainsi qu’une sélection de coffrets et créations sur mesure.
-            Chaque produit reflète un engagement fort pour la qualité, la
-            naturalité et le respect de l’environnement.
+            Maison Bulléa propose des savons artisanaux biologiques fabriqués à la main, ainsi qu’une sélection de coffrets et créations sur mesure. Chaque produit reflète un engagement fort pour la qualité, la naturalité et le respect de l’environnement.
           </p>
           <a class="btn primary shop-cta" href="boutique.html"
             >Voir la boutique</a
@@ -332,10 +330,9 @@
           <span class="contact-soap soap-violet"></span>
         </div>
         <div class="reveal">
-          <p class="eyebrow">Contact</p>
           <h2>Une question ?</h2>
           <p>
-            Formulaire de démonstration, idéal pour un portfolio GitHub Pages.
+            Ce formulaire de démonstration n’envoie aucun message.
           </p>
           <div class="socials" aria-label="Réseaux sociaux de démonstration">
             <a
@@ -407,7 +404,7 @@
               rows="5"
               required
             ></textarea>
-            <small class="field-limit">150 caracteres maximum</small>
+            <small class="field-limit">150 caractères maximum</small>
           </div>
           <button class="btn primary" type="submit">Envoyer</button>
           <p
@@ -423,12 +420,48 @@
       </section>
     </main>
 
-    <div data-include="partials/footer.html"></div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>Maison Bulléa</strong>
+          <p>Savonnerie artisanale à Agen. Site de démonstration.</p>
+        </div>
+        <nav aria-label="Navigation secondaire">
+          <a href="index.html#histoire">Histoire</a>
+          <a href="index.html#panorama">Atelier</a>
+          <a href="boutique.html">Boutique</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <div class="footer-credit">
+          <span>Site imaginé et intégré par</span>
+          <a
+            href="https://rzu-informatique.fr"
+            aria-label="Site de Rzu Informatique"
+            >Rzu-Informatique</a
+          >
+        </div>
+      </div>
+      <p class="footer-bottom">
+        <span>© <span data-copyright-year>2026</span> Maison Bulléa · Démonstration GitHub Pages</span>
+        <a
+          class="footer-replay"
+          href="index.html?intro=1"
+          aria-label="Revoir la maison"
+          title="Revoir la maison"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 11.5 12 5l8 6.5" />
+            <path d="M6.5 10.5V20h11v-9.5" />
+            <path d="M10 20v-5h4v5" />
+          </svg>
+        </a>
+      </p>
+    </footer>
 
-    <script src="assets/scripts/includes.js"></script>
-    <script src="assets/scripts/app.js?v=2"></script>
+    <script src="assets/scripts/app.js?v=perf1"></script>
 
-  </body>
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
 </html>
 
 <!-- Copyright RZU Informatique -->

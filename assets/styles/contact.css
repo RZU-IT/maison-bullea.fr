@@ -24,6 +24,8 @@
   pointer-events: none;
 }
 
+.contact-soaps.paused .contact-soap { animation-play-state: paused; }
+
 .contact-soap {
   position: absolute;
   display: block;
@@ -31,17 +33,17 @@
   height: 54px;
   border-radius: 24px 30px 22px 32px;
   box-shadow:
-    inset -10px -12px 18px rgba(65, 42, 88, 0.16),
-    inset 12px 10px 18px rgba(255, 255, 255, 0.62),
-    0 24px 54px rgba(89, 67, 114, 0.16);
+    inset -10px -12px 18px var(--color-rgba-65-42-88-0-16-3644b1),
+    inset 12px 10px 18px var(--color-rgba-255-255-255-0-62-e78bf2),
+    0 24px 54px var(--color-rgba-89-67-114-0-16-d82ce0);
   opacity: 0.88;
-  animation: contact-soap-float 7s ease-in-out infinite;
+  animation: contact-soap-float var(--duration-7s-df4f45) ease-in-out infinite;
 }
 
 .contact-soap::before {
   position: absolute;
   inset: 13px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--color-rgba-255-255-255-0-62-e78bf2);
   border-radius: inherit;
   content: "";
 }
@@ -53,7 +55,7 @@
   width: 18px;
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--color-rgba-255-255-255-0-68-02516d);
   content: "";
   filter: blur(0.2px);
 }
@@ -61,9 +63,9 @@
 .soap-rose {
   top: 18%;
   left: 4%;
-  background: linear-gradient(135deg, #ff7fbd, #ffc7e2, #fff);
+  background: linear-gradient(135deg, var(--color-ff7fbd-c14152), var(--color-ffc7e2-41ac4b), var(--color-fff-e08de7));
   transform: rotate(-14deg);
-  animation-delay: -0.4s;
+  animation-delay: var(--duration-0-4s-5c665f);
 }
 
 .soap-blue {
@@ -71,9 +73,9 @@
   right: 8%;
   width: 112px;
   height: 62px;
-  background: linear-gradient(135deg, #65d9ff, #f4ffff, #b693ff);
+  background: linear-gradient(135deg, var(--color-65d9ff-5ddc21), var(--color-f4ffff-e528ea), var(--color-b693ff-84b629));
   transform: rotate(12deg);
-  animation-delay: -1.8s;
+  animation-delay: var(--duration-1-8s-b4e4f8);
 }
 
 .soap-mint {
@@ -81,9 +83,9 @@
   left: 34%;
   width: 76px;
   height: 46px;
-  background: linear-gradient(135deg, #8df2c2, #fff8bd, #fff);
+  background: linear-gradient(135deg, var(--color-8df2c2-fcf07a), var(--color-fff8bd-8801a5), var(--color-fff-e08de7));
   transform: rotate(9deg);
-  animation-delay: -3.1s;
+  animation-delay: var(--duration-3-1s-76b380);
 }
 
 .soap-gold {
@@ -91,9 +93,9 @@
   bottom: 18%;
   width: 84px;
   height: 48px;
-  background: linear-gradient(135deg, #ffd978, #ff91cd, #fff);
+  background: linear-gradient(135deg, var(--color-ffd978-cde1e3), var(--color-ff91cd-42f3d6), var(--color-fff-e08de7));
   transform: rotate(-10deg);
-  animation-delay: -4.2s;
+  animation-delay: var(--duration-4-2s-453984);
 }
 
 .soap-violet {
@@ -101,9 +103,9 @@
   left: 13%;
   width: 64px;
   height: 40px;
-  background: linear-gradient(135deg, #b693ff, #ffb1d7, #fff);
+  background: linear-gradient(135deg, var(--color-b693ff-84b629), var(--color-ffb1d7-559086), var(--color-fff-e08de7));
   transform: rotate(18deg);
-  animation-delay: -5.4s;
+  animation-delay: var(--duration-5-4s-7ce9fd);
 }
 
 @keyframes contact-soap-float {
@@ -140,20 +142,20 @@
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  border: 1px solid #efdcea;
+  border: 1px solid var(--color-efdcea-767782);
   border-radius: 18px;
   background: var(--white);
   padding: 14px;
   transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color var(--duration-0-25s-b3223b) ease,
+    box-shadow var(--duration-0-25s-b3223b) ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--pink);
   outline: 0;
-  box-shadow: 0 0 0 4px rgba(255, 127, 189, 0.16);
+  box-shadow: 0 0 0 4px var(--color-rgba-255-127-189-0-16-b32834);
 }
 
 .contact-form textarea {
@@ -172,8 +174,8 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #eefcf5;
-  color: #27684b;
+  background: var(--color-eefcf5-7e0a64);
+  color: var(--color-27684b-1cee86);
   font-size: 0.95rem;
   font-weight: 800;
 }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <%= render_fragment("partials/_boutique_html_head_1.html.erb") %>
+  <body>
+    <a class="skip-link" href="#main-content"><%= RzuEditorial::TEXT[:aller_au_contenu] %></a>
+    <canvas id="bubble-canvas" aria-hidden="true"></canvas>
+
+    <%= render_fragment("partials/_partials_navbar_html_header_1.html.erb") %>
+
+    <main class="shop-main" id="main-content" tabindex="-1">
+      <%= render_fragment("sections/_boutique_html_section_1.html.erb") %>
+      <%= render_fragment("sections/_boutique_html_section_2.html.erb") %>
+      <div class="shop-toggle-wrap">
+        <button
+          class="btn primary shop-toggle"
+          id="shopToggle"
+          type="button"
+          aria-controls="shopGrid"
+          aria-expanded="false"
+        >
+          <%= RzuEditorial::TEXT[:afficher_les_3_autres_savons] %>
+        </button>
+      </div>
+    </main>
+
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          id="modalClose"
+          type="button"
+          aria-label="<%= RzuEditorial::TEXT[:fermer_la_fenetre] %>"
+        >
+          <%= RzuEditorial::TEXT[:texte] %>
+        </button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <%= render_fragment("partials/_partials_footer_html_footer_1.html.erb") %>
+
+    <script src="assets/scripts/app.js?v=perf1"></script>
+
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
+</html>
+
+<!-- Copyright RZU Informatique -->

@@ -1,0 +1,37 @@
+<footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong><%= RzuEditorial::TEXT[:maison_bullea] %></strong>
+          <p><%= RzuEditorial::TEXT[:template_portfolio_pour_savonnerie_artisanale_fictive_a_agen] %></p>
+        </div>
+        <nav aria-label="<%= RzuEditorial::TEXT[:navigation_secondaire] %>">
+          <a href="index.html#histoire"><%= RzuEditorial::TEXT[:histoire] %></a>
+          <a href="index.html#panorama"><%= RzuEditorial::TEXT[:atelier] %></a>
+          <a href="boutique.html"><%= RzuEditorial::TEXT[:boutique] %></a>
+          <a href="index.html#contact"><%= RzuEditorial::TEXT[:contact] %></a>
+        </nav>
+        <div class="footer-credit">
+          <span><%= RzuEditorial::TEXT[:site_imagine_et_integre_par] %></span>
+          <a
+            href="https://rzu-informatique.fr"
+            aria-label="<%= RzuEditorial::TEXT[:site_de_rzu_informatique] %>"
+            ><%= RzuEditorial::TEXT[:rzu_informatique] %></a
+          >
+        </div>
+      </div>
+      <p class="footer-bottom">
+        <span>© <span data-copyright-year><%= RzuEditorial::TEXT[:texte_2026] %></span> <%= RzuEditorial::TEXT[:maison_bullea_demonstration_github_pages] %></span>
+        <a
+          class="footer-replay"
+          href="index.html?intro=1"
+          aria-label="<%= RzuEditorial::TEXT[:revoir_la_maison] %>"
+          title="<%= RzuEditorial::TEXT[:revoir_la_maison] %>"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 11.5 12 5l8 6.5" />
+            <path d="M6.5 10.5V20h11v-9.5" />
+            <path d="M10 20v-5h4v5" />
+          </svg>
+        </a>
+      </p>
+    </footer>

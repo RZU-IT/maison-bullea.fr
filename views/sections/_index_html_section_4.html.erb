@@ -1,0 +1,59 @@
+<section class="section" id="produits">
+        <div class="center reveal">
+          <h2><%= RzuEditorial::TEXT[:titre_selection] %></h2>
+        </div>
+        <div
+          class="card-deck reveal"
+          id="cardDeck"
+          role="group"
+          aria-label="<%= RzuEditorial::TEXT[:selection_de_savons] %>"
+        >
+          <div class="deck-hand">
+            <button
+              class="deck-card card-one active mobile-center"
+              type="button"
+              aria-pressed="true"
+              data-title="<%= RzuEditorial::TEXT[:nuage_de_rose] %>"
+              data-text="<%= RzuEditorial::TEXT[:notes_rose] %>"
+              data-img="assets/images/savon_nuage_rose_web.jpg"
+            >
+              <span><%= RzuEditorial::TEXT[:nuage_de_rose] %></span>
+            </button>
+            <button
+              class="deck-card card-two mobile-right"
+              type="button"
+              aria-pressed="false"
+              data-title="<%= RzuEditorial::TEXT[:ocean_turquoise] %>"
+              data-text="<%= RzuEditorial::TEXT[:notes_ocean] %>"
+              data-img="assets/images/savon_ocean_turquoise_web.jpg"
+            >
+              <span><%= RzuEditorial::TEXT[:ocean_turquoise] %></span>
+            </button>
+            <button
+              class="deck-card card-three mobile-left"
+              type="button"
+              aria-pressed="false"
+              data-title="<%= RzuEditorial::TEXT[:perle_d_agen] %>"
+              data-text="<%= RzuEditorial::TEXT[:notes_perle] %>"
+              data-img="assets/images/savon_perle_agen_web.jpg"
+            >
+              <span><%= RzuEditorial::TEXT[:perle_d_agen] %></span>
+            </button>
+          </div>
+          <article class="deck-preview" aria-live="polite">
+            <img
+              src="assets/images/savon_nuage_rose_web.jpg"
+              alt="<%= RzuEditorial::TEXT[:savon_nuage_de_rose] %>"
+              width="600"
+              height="600"
+              id="deckPreviewImg"
+            />
+            <div>
+              <h3 id="deckPreviewTitle"><%= RzuEditorial::TEXT[:nuage_de_rose] %></h3>
+              <p id="deckPreviewText">
+                <%= RzuEditorial::TEXT[:notes_rose] %>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>

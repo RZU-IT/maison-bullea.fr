@@ -1,0 +1,33 @@
+<section class="section services" id="services">
+        <div class="reveal">
+          <h2><%= RzuEditorial::TEXT[:titre_services] %></h2>
+          <p>
+            <%= RzuEditorial::TEXT[:intro_services] %>
+          </p>
+          <a class="btn primary shop-cta" href="boutique.html"
+            ><%= RzuEditorial::TEXT[:voir_la_boutique] %></a
+          >
+        </div>
+        <div class="service-grid reveal">
+          <article>
+            <i class="mini-icon gift" aria-hidden="true"></i
+            ><strong><%= RzuEditorial::TEXT[:coffrets_cadeaux] %></strong
+            ><span><%= RzuEditorial::TEXT[:presentations_elegantes] %></span>
+          </article>
+          <article>
+            <i class="mini-icon creation" aria-hidden="true"></i
+            ><strong><%= RzuEditorial::TEXT[:creations_uniques] %></strong
+            ><span><%= RzuEditorial::TEXT[:formes_couleurs_motifs] %></span>
+          </article>
+          <article>
+            <i class="mini-icon flower" aria-hidden="true"></i
+            ><strong><%= RzuEditorial::TEXT[:parfums_naturels] %></strong
+            ><span><%= RzuEditorial::TEXT[:notes_florales_et_fruitees] %></span>
+          </article>
+          <article>
+            <i class="mini-icon star" aria-hidden="true"></i
+            ><strong><%= RzuEditorial::TEXT[:commandes_speciales] %></strong
+            ><span><%= RzuEditorial::TEXT[:mariages_evenements] %></span>
+          </article>
+        </div>
+      </section>

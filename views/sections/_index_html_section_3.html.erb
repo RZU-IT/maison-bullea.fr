@@ -1,0 +1,44 @@
+<section class="section" id="panorama">
+        <div class="center reveal">
+          <h2><%= RzuEditorial::TEXT[:titre_atelier] %></h2>
+          <p id="panoramaHelp">
+            <%= RzuEditorial::TEXT[:decouvrez_latelier_de_maison_bullea_et_lauthenticite_de_ses] %>
+          </p>
+        </div>
+        <div
+          class="atelier-viewer reveal"
+          id="atelierViewer"
+          role="region"
+          aria-label="<%= RzuEditorial::TEXT[:boutique_panoramique_interactive] %>"
+          aria-describedby="panoramaHelp"
+        >
+          <button
+            class="atelier-arrow left"
+            type="button"
+            data-pan="-1"
+            aria-label="<%= RzuEditorial::TEXT[:voir_la_gauche_de_l_atelier] %>"
+          ></button>
+          <div class="atelier-window" tabindex="0">
+            <img
+              class="shop-panorama-img"
+              src="assets/images/boutique_panorama_realiste.png"
+              alt="<%= RzuEditorial::TEXT[:boutique_artisanale_avec_savons_faits_main] %>"
+              width="1999"
+              height="787"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+          </div>
+          <button
+            class="atelier-arrow right"
+            type="button"
+            data-pan="1"
+            aria-label="<%= RzuEditorial::TEXT[:voir_la_droite_de_l_atelier] %>"
+          ></button>
+          <div class="atelier-caption">
+            <strong><%= RzuEditorial::TEXT[:boutique_panoramique] %></strong>
+            <span><%= RzuEditorial::TEXT[:decouvre_l_atelier_de_gauche_a_droite] %></span>
+          </div>
+        </div>
+      </section>

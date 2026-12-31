@@ -1,0 +1,23 @@
+<section class="section split" id="histoire">
+        <p class="soap-intro reveal"><%= RzuEditorial::TEXT[:presentation_savons] %></p>
+        <div class="photo-card reveal" aria-hidden="true">
+          <img class="artisan-illustration" src="assets/images/savon-fleuri-bullea.svg"
+               width="360" height="264" alt="" />
+        </div>
+        <div class="reveal">
+          <h2><%= RzuEditorial::TEXT[:titre_histoire] %></h2>
+          <p>
+            <%= RzuEditorial::TEXT[:texte_histoire] %>
+          </p>
+          <div class="values" aria-label="<%= RzuEditorial::TEXT[:valeurs] %>">
+            <span><i class="mini-icon leaf" aria-hidden="true"></i><%= RzuEditorial::TEXT[:bio] %></span>
+            <span><i class="mini-icon pin" aria-hidden="true"></i><%= RzuEditorial::TEXT[:agen] %></span>
+            <span
+              ><i class="mini-icon bubble" aria-hidden="true"></i><%= RzuEditorial::TEXT[:ludique] %></span
+            >
+            <span
+              ><i class="mini-icon gift" aria-hidden="true"></i><%= RzuEditorial::TEXT[:cadeaux] %></span
+            >
+          </div>
+        </div>
+      </section>

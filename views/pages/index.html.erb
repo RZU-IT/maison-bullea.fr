@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <%= render_fragment("partials/_index_html_head_1.html.erb") %>
+  <body class="intro-active in-hero">
+    <a class="skip-link" href="#main-content"><%= RzuEditorial::TEXT[:aller_au_contenu] %></a>
+    <canvas id="bubble-canvas" aria-hidden="true"></canvas>
+
+    <div
+      class="intro"
+      id="intro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="introTitle"
+    >
+      <div class="sparkle-field" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="classic-sparkles" aria-hidden="true"></div>
+      <div class="intro-card">
+        <p class="intro-title" id="introTitle"><%= RzuEditorial::TEXT[:maison_bullea] %></p>
+        <p class="intro-description"><%= RzuEditorial::TEXT[:intro_savonnerie] %></p>
+        <button
+          class="house"
+          id="enterSite"
+          type="button"
+          aria-label="<%= RzuEditorial::TEXT[:entrer_dans_le_site_en_ouvrant_la_porte] %>"
+        >
+          <span class="roof"></span>
+          <span class="chimney"></span>
+          <span class="walls">
+            <span class="window left"></span>
+            <span class="window right"></span>
+            <span class="door"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <%= render_fragment("partials/_partials_navbar_html_header_1.html.erb") %>
+
+    <main id="main-content" tabindex="-1">
+      <%= render_fragment("sections/_index_html_section_1.html.erb") %>
+
+      <%= render_fragment("sections/_index_html_section_2.html.erb") %>
+
+      <%= render_fragment("sections/_index_html_section_3.html.erb") %>
+
+      <%= render_fragment("sections/_index_html_section_4.html.erb") %>
+
+      <%= render_fragment("sections/_index_html_section_5.html.erb") %>
+
+      <%= render_fragment("sections/_index_html_section_6.html.erb") %>
+    </main>
+
+    <%= render_fragment("partials/_partials_footer_html_footer_1.html.erb") %>
+
+    <script src="assets/scripts/app.js?v=perf1"></script>
+
+  <script src="assets/scripts/copyright-year.js" defer></script>
+</body>
+</html>
+
+<!-- Copyright RZU Informatique -->

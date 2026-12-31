@@ -1,0 +1,97 @@
+<section class="section contact" id="contact">
+        <div class="contact-soaps" aria-hidden="true">
+          <span class="contact-soap soap-rose"></span>
+          <span class="contact-soap soap-blue"></span>
+          <span class="contact-soap soap-mint"></span>
+          <span class="contact-soap soap-gold"></span>
+          <span class="contact-soap soap-violet"></span>
+        </div>
+        <div class="reveal">
+          <h2><%= RzuEditorial::TEXT[:une_question] %></h2>
+          <p>
+            <%= RzuEditorial::TEXT[:contact_demo] %>
+          </p>
+          <div class="socials" aria-label="<%= RzuEditorial::TEXT[:reseaux_sociaux_de_demonstration] %>">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1.2" /></svg
+              ><span class="sr-only"><%= RzuEditorial::TEXT[:instagram] %></span></a
+            >
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M14 8h2.4V4.6A13 13 0 0 0 13.3 4C10.2 4 8 5.9 8 9.3V12H5v3.8h3V22h4.2v-6.2h3.1L16 12h-3.8V9.7c0-1.1.3-1.7 1.8-1.7Z"
+                /></svg
+              ><span class="sr-only"><%= RzuEditorial::TEXT[:facebook] %></span></a
+            >
+            <a
+              href="https://www.pinterest.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M12.2 3.5c-4.1 0-7 2.8-7 6.5 0 2.3 1.3 3.7 2.2 3.7.4 0 .6-1.1.6-1.4 0-.4-1-1.2-1-2.7 0-2.7 2-4.5 4.8-4.5 2.4 0 4.2 1.4 4.2 3.9 0 1.9-.8 5.5-3.2 5.5-.9 0-1.7-.7-1.5-1.6.3-1.1.9-2.3.9-3.1 0-2-2.8-1.6-2.8.9 0 .8.3 1.3.3 1.3l-1.4 5.8c-.4 1.7.1 3.8.1 4 .1.1.2.1.3 0 .1-.2 1.8-2.2 2.3-3.8.2-.5.8-3 .8-3 .4.8 1.4 1.4 2.6 1.4 3.4 0 5.7-3.1 5.7-7.2 0-3.1-2.6-5.7-6.9-5.7Z"
+                /></svg
+              ><span class="sr-only"><%= RzuEditorial::TEXT[:pinterest] %></span></a
+            >
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-field">
+            <label for="contactName"><%= RzuEditorial::TEXT[:nom] %></label>
+            <input
+              id="contactName"
+              type="text"
+              name="name"
+              placeholder="<%= RzuEditorial::TEXT[:votre_nom] %>"
+              autocomplete="name"
+              minlength="2"
+              maxlength="15"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="contactEmail"><%= RzuEditorial::TEXT[:email] %></label>
+            <input
+              id="contactEmail"
+              type="email"
+              name="email"
+              placeholder="<%= RzuEditorial::TEXT[:vous_email_fr] %>"
+              autocomplete="email"
+              maxlength="25"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="contactMessage"><%= RzuEditorial::TEXT[:message] %></label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              placeholder="<%= RzuEditorial::TEXT[:votre_message] %>"
+              minlength="10"
+              maxlength="150"
+              rows="5"
+              required
+            ></textarea>
+            <small class="field-limit"><%= RzuEditorial::TEXT[:limite_message] %></small>
+          </div>
+          <button class="btn primary" type="submit"><%= RzuEditorial::TEXT[:envoyer] %></button>
+          <p
+            class="form-status"
+            id="contactStatus"
+            role="status"
+            tabindex="-1"
+            hidden
+          >
+            <%= RzuEditorial::TEXT[:formulaire_de_demonstration_aucun_message_n_a_ete_envoye] %>
+          </p>
+        </form>
+      </section>

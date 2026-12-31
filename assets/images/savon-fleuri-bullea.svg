@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 264" fill="none">
+  <title>Savon fleuri Maison Bulléa</title>
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#fff1ed"/><stop offset=".46" stop-color="#ffb5cc"/><stop offset="1" stop-color="#fa83b8"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#f78cac"/><stop offset=".19" stop-color="#ffbad0"/><stop offset=".78" stop-color="#eb649b"/><stop offset="1" stop-color="#d94f90"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="32%" cy="24%" r="80%">
+      <stop stop-color="white"/><stop offset=".54" stop-color="#eefcff"/><stop offset=".83" stop-color="#b9eeff"/><stop offset="1" stop-color="#e5d7ff"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2="1" y2="1">
+      <stop stop-color="#b6efd9"/><stop offset="1" stop-color="#43b5aa"/>
+    </linearGradient>
+    <path id="bar" d="M66 109 Q54 89 83 80 L205 44 Q229 37 248 54 L291 93 Q314 114 282 126 L151 174 Q125 183 107 164Z"/>
+    <path id="petal" d="M0 -3C-28 -27 -3 -46 9 -34Q22 -21 0 -3Z"/>
+    <g id="flower">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+    </g>
+    <g id="foam">
+      <circle r="20" fill="url(#pearl)" stroke="#92d7ef" stroke-width="1.6"/>
+      <path d="M-13 0 Q-12 -10 -3 -13" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path id="star" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12Z"/>
+  </defs>
+  <ellipse cx="176" cy="219" rx="136" ry="15" fill="#e1d3f0" opacity=".52"/>
+  <g fill="url(#leaf)">
+    <path d="M91 180Q82 125 23 130Q33 192 91 180Z"/>
+    <path d="M85 183Q41 161 22 192Q63 210 85 183Z"/>
+    <path d="M256 140Q246 64 301 36Q320 98 256 140Z"/>
+    <path d="M278 129Q297 81 339 87Q328 127 278 129Z"/>
+  </g>
+  <path d="M41 145L86 178M41 188L81 183M294 60L263 130M320 99L280 123" stroke="#f1fffc" stroke-width="2.5" stroke-linecap="round"/>
+  <use href="#foam" transform="translate(114 64) scale(1.05)"/>
+  <use href="#foam" transform="translate(139 62) scale(.64)"/>
+  <use href="#foam" transform="translate(85 51) scale(.49)"/>
+  <path fill="url(#side)" d="M63 98L63 142Q63 153 72 165L108 212Q126 232 155 221L282 173Q300 166 300 148V105Z"/>
+  <use href="#bar" fill="url(#top)" stroke="#ffd8e4" stroke-width="3"/>
+  <path d="M74 100Q75 94 87 90L209 54Q225 49 236 57" stroke="#fff9f9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M70 129L111 181Q126 199 149 190L275 144" stroke="#ffc7d9" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(179 106) rotate(-17) scale(1.35 .88)">
+    <use href="#flower" fill="#dd548e" opacity=".6" y="4"/>
+    <use href="#flower" fill="#fff5f4"/>
+    <circle r="10" fill="#ffa1bc"/><circle r="6" fill="#fff5ef"/>
+  </g>
+  <use href="#foam" transform="translate(280 188) scale(1.32)"/>
+  <use href="#foam" transform="translate(252 206) scale(.82)"/>
+  <use href="#foam" transform="translate(306 203) scale(.69)"/>
+  <use href="#foam" transform="translate(318 153) scale(.46)"/>
+  <use href="#star" fill="#ff95c0" transform="translate(47 89) scale(1.25)"/>
+  <use href="#star" fill="#b693ff" transform="translate(177 30) scale(.76)"/>
+  <use href="#star" fill="#fff" transform="translate(157 201) scale(.75)"/>
+</svg>

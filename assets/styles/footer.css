@@ -25,7 +25,7 @@
 
 .site-footer p {
   margin: 0.65rem 0 0;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--color-rgba-255-255-255-0-74-e998d4);
 }
 
 .site-footer nav,
@@ -51,7 +51,7 @@
 }
 
 .footer-credit span {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-rgba-255-255-255-0-65-215a18);
 }
 
 .footer-credit a {
@@ -71,7 +71,7 @@
   gap: 16px;
   margin: 34px auto 0;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--color-rgba-255-255-255-0-14-032010);
   font-size: 0.95rem;
 }
 
@@ -82,18 +82,18 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid var(--color-rgba-255-255-255-0-24-7afb74);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.86);
+  background: var(--color-rgba-255-255-255-0-08-350ef6);
+  color: var(--color-rgba-255-255-255-0-86-3d604f);
   font-size: 0.92rem;
   font-weight: 900;
   transition:
-    transform 0.32s var(--ease-out),
-    color 0.28s ease,
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    box-shadow 0.28s ease;
+    transform var(--duration-0-32s-fc1fa7) var(--ease-out),
+    color var(--duration-0-28s-7b48f9) ease,
+    background-color var(--duration-0-28s-7b48f9) ease,
+    border-color var(--duration-0-28s-7b48f9) ease,
+    box-shadow var(--duration-0-28s-7b48f9) ease;
 }
 
 .footer-replay svg {
@@ -107,10 +107,10 @@
 }
 
 .footer-replay:hover {
-  border-color: rgba(255, 217, 120, 0.68);
-  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--color-rgba-255-217-120-0-68-e5bcd5);
+  background: var(--color-rgba-255-255-255-0-14-032010);
   color: var(--gold);
-  box-shadow: 0 12px 30px rgba(255, 217, 120, 0.18);
+  box-shadow: 0 12px 30px var(--color-rgba-255-217-120-0-18-557aba);
   transform: translateY(-3px);
 }
 
@@ -120,7 +120,7 @@
   height: 130px;
   background: radial-gradient(
     ellipse at 50% 100%,
-    rgba(101, 217, 255, 0.12),
+    var(--color-rgba-101-217-255-0-12-0fea18),
     transparent 62%
   );
   content: "";

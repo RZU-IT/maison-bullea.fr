@@ -1,3 +1,5 @@
+// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
+
 "use strict";
 
 document.documentElement.classList.add("js");
@@ -58,7 +60,6 @@ const products = [
 
 let revealObserver;
 let bubbleParticles = [];
-let menuInteractionTimer = 0;
 let audioContext;
 
 function setMenuState(open) {
@@ -67,17 +68,10 @@ function setMenuState(open) {
 
   if (!button || !navigation) return;
 
-  window.clearTimeout(menuInteractionTimer);
-  navigation.classList.remove("interactive");
   button.classList.toggle("active", open);
   navigation.classList.toggle("open", open);
 
-  if (open) {
-    menuInteractionTimer = window.setTimeout(
-      () => navigation.classList.add("interactive"),
-      520,
-    );
-  }
+  for (const element of selectAll("main, footer, .skip-link")) element.inert = open;
   document.body.classList.toggle("menu-open", open);
   button.setAttribute("aria-expanded", String(open));
   button.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
@@ -108,9 +102,19 @@ function initNavigation() {
 
   if (location.pathname.endsWith("boutique.html")) navbar?.classList.add("solid");
 
+  const hero = select(".hero");
+  if (hero) {
+    // The top margin also accounts for anchors just below the hero.
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("in-hero", entry.isIntersecting);
+    }, { rootMargin: "-100px 0px 0px" });
+    heroObserver.observe(hero);
+  }
+
   placeMobileMenu();
   mobileMenuQuery.addEventListener("change", placeMobileMenu);
 
+  select(".brand")?.addEventListener("click", () => setMenuState(false));
   button.addEventListener("click", () => {
     setMenuState(button.getAttribute("aria-expanded") !== "true");
   });
@@ -120,7 +124,11 @@ function initNavigation() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenuState(false);
+    if (!navigation.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      setMenuState(false);
+      button.focus();
+    }
   });
 }
 
@@ -211,19 +219,21 @@ function initIntro() {
     );
   }
 
-  if (!replayRequested && sessionStorage.getItem("entered-bullea")) {
+  if (!replayRequested && (location.hash || sessionStorage.getItem("entered-bullea"))) {
     intro.hidden = true;
     document.body.classList.remove("intro-active");
     return;
   }
 
-  button.focus();
+  const behind = selectAll("main, footer, .skip-link");
+  behind.forEach((element) => { element.inert = true; });
+  button.focus({ preventScroll: true });
 
   button.addEventListener(
     "click",
     () => {
-      const transitionDelay = 620;
-      const completionDelay = 1220;
+      const transitionDelay = reducedMotionQuery.matches ? 0 : 620;
+      const completionDelay = reducedMotionQuery.matches ? 0 : 1220;
 
       button.disabled = true;
       button.classList.add("open");
@@ -234,6 +244,7 @@ function initIntro() {
       window.setTimeout(() => {
         intro.hidden = true;
         document.body.classList.remove("intro-active");
+        behind.forEach((element) => { element.inert = false; });
         sessionStorage.setItem("entered-bullea", "1");
         select("#top")?.focus({ preventScroll: true });
       }, completionDelay);
@@ -266,64 +277,53 @@ function observeRevealElements(parent = document) {
   elements.forEach((element) => revealObserver.observe(element));
 }
 
-function resetHeroPosition(hero) {
-  hero.style.setProperty("--hero-bg-x", "0px");
-  hero.style.setProperty("--hero-bg-y", "0px");
-  hero.style.setProperty("--hero-copy-x", "0px");
-  hero.style.setProperty("--hero-copy-y", "0px");
-}
-
 function initHeroParallax() {
   const hero = select(".hero");
-
   if (!hero) return;
+  let frame = 0;
+  let x, y;
 
   const reset = () => {
-    hero.style.setProperty("--hero-bg-x", "0px");
-    hero.style.setProperty("--hero-bg-y", "0px");
-    hero.style.setProperty("--hero-copy-x", "0px");
-    hero.style.setProperty("--hero-copy-y", "0px");
+    cancelAnimationFrame(frame);
+    frame = 0;
+    hero.classList.remove("is-tracking");
+    hero.style.removeProperty("--hero-bg-x");
+    hero.style.removeProperty("--hero-bg-y");
   };
 
-  let raf = 0;
-  let lastEvent = null;
+  function move() {
+    frame = 0;
+    const rect = hero.getBoundingClientRect();
+    const offset = (value) => Math.max(-1, Math.min(1, value * 2 - 1));
+    hero.style.setProperty("--hero-bg-x", offset((x - rect.left) / rect.width) * -29 + "px");
+    hero.style.setProperty("--hero-bg-y", offset((y - rect.top) / rect.height) * -19 + "px");
+  }
 
-  const moveHero = (event) => {
+  function follow(point) {
     if (reducedMotionQuery.matches) return;
+    x = point.clientX;
+    y = point.clientY;
+    if (!frame) frame = requestAnimationFrame(move);
+  }
 
-    lastEvent = event;
-    if (raf) return;
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch") follow(event);
+  });
+  hero.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "touch") reset();
+  });
 
-    raf = window.requestAnimationFrame(() => {
-      raf = 0;
-      const e = lastEvent;
-      const rect = hero.getBoundingClientRect();
-
-      if (
-        !e ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom ||
-        e.clientX < rect.left ||
-        e.clientX > rect.right
-      ) {
-        reset();
-        return;
-      }
-
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      hero.style.setProperty("--hero-bg-x", `${x * -58}px`);
-      hero.style.setProperty("--hero-bg-y", `${y * -38}px`);
-      hero.style.setProperty("--hero-copy-x", `${x * 18}px`);
-      hero.style.setProperty("--hero-copy-y", `${y * 12}px`);
-      hero.classList.add("hero-parallax-ready");
-    });
+  // Keep native scrolling and pinch zoom available over the photograph.
+  const touch = (event) => {
+    if (event.touches.length !== 1 || reducedMotionQuery.matches) return reset();
+    if (event.target.closest("a")) return;
+    if (event.type === "touchstart") hero.classList.add("is-tracking");
+    follow(event.touches[0]);
   };
-
-  document.addEventListener("mousemove", moveHero, { passive: true });
-  document.addEventListener("pointermove", moveHero, { passive: true });
-  document.addEventListener("mouseleave", reset);
-  hero.addEventListener("mouseleave", reset);
+  hero.addEventListener("touchstart", touch, { passive: true });
+  hero.addEventListener("touchmove", touch, { passive: true });
+  hero.addEventListener("touchend", reset, { passive: true });
+  hero.addEventListener("touchcancel", reset, { passive: true });
   reducedMotionQuery.addEventListener("change", reset);
 }
 
@@ -332,6 +332,7 @@ function initTiltCards() {
     let animationFrame = 0;
 
     card.addEventListener("pointermove", (event) => {
+      if (reducedMotionQuery.matches) return;
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
 
       animationFrame = window.requestAnimationFrame(() => {
@@ -434,40 +435,66 @@ function initProductDeck() {
 
   const cards = selectAll(".deck-card", deck);
 
-  const updateMobilePositions = (activeIndex) => {
-    cards.forEach((item, index) => {
-      item.classList.remove("mobile-left", "mobile-center", "mobile-right");
-      if (index === activeIndex) {
-        item.classList.add("mobile-center");
-      } else if ((index + 1) % cards.length === activeIndex) {
-        item.classList.add("mobile-left");
-      } else {
-        item.classList.add("mobile-right");
+  const positions = ["mobile-center", "mobile-right", "mobile-left"];
+  const preview = select(".deck-preview", deck);
+  let active = cards.findIndex((card) => card.classList.contains("active"));
+
+  // The descriptions share one grid cell, sized by the longest text at this width.
+  const descriptions = cards.map((card, index) => {
+    if (index === active) return previewText;
+    const text = document.createElement("p");
+    text.textContent = card.dataset.text;
+    text.setAttribute("aria-hidden", "true");
+    previewText.parentElement.append(text);
+    return text;
+  });
+
+  // Decode the two other photos as the deck approaches the viewport.
+  if ("IntersectionObserver" in window) {
+    const warmup = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warmup.disconnect();
+      for (const card of cards) {
+        if (card.classList.contains("active")) continue;
+        const photo = new Image();
+        photo.src = card.dataset.img;
+        photo.decode?.().catch(() => {});
       }
-    });
-  };
+    }, { rootMargin: "400px" });
+    warmup.observe(deck);
+  }
 
   cards.forEach((card, index) => {
-    if (card.classList.contains("active")) updateMobilePositions(index);
-
     card.addEventListener("click", () => {
-      cards.forEach((item) => {
-        const selected = item === card;
-        item.classList.toggle("active", selected);
-        item.setAttribute("aria-pressed", String(selected));
+      if (index === active) return;
+      cards.forEach((item, i) => {
+        const previous = positions[(i - active + cards.length) % cards.length];
+        const next = positions[(i - index + cards.length) % cards.length];
+        item.classList.replace(previous, next);
+        item.classList.toggle("leaving", i === active);
+        item.classList.toggle("active", i === index);
+        item.setAttribute("aria-pressed", String(i === index));
       });
 
-      updateMobilePositions(index);
+      descriptions[active].setAttribute("aria-hidden", "true");
+      descriptions[index].removeAttribute("aria-hidden");
+      active = index;
       previewImage.src = card.dataset.img;
       previewImage.alt = `Savon ${card.dataset.title}`;
       previewTitle.textContent = card.dataset.title;
-      previewText.textContent = card.dataset.text;
 
-      deck.classList.remove("picked");
-      window.requestAnimationFrame(() => deck.classList.add("picked"));
+      // Keep the preview moving smoothly if another tap arrives mid-transition.
+      if (!reducedMotionQuery.matches && !preview.getAnimations().length) {
+        preview.animate(
+          [{ opacity: .62, transform: "translateX(12px)" }, { opacity: 1, transform: "none" }],
+          { duration: 550, easing: "cubic-bezier(.22,.65,.3,1)" },
+        );
+      }
     });
   });
 }
+
+const currency = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
 function productCard(product, index) {
   const article = document.createElement("article");
@@ -479,7 +506,7 @@ function productCard(product, index) {
     <h2 class="shop-card-title">${product.name}</h2>
     <p>${product.description}</p>
     <p><strong>Ingrédients :</strong> ${product.ingredients}</p>
-    <span class="price">${product.price.toFixed(2)} €</span>
+    <span class="price">${currency.format(product.price)}</span>
     <button class="btn primary" type="button" data-product="${index}">Vue rapide</button>
   `;
   return article;
@@ -539,13 +566,14 @@ function initProductModal() {
       </div>
       <p>${product.description}</p>
       <p><strong>Ingrédients :</strong> ${product.ingredients}</p>
-      <p class="price">${product.price.toFixed(2)} € — produit fictif</p>
+      <p class="price">${currency.format(product.price)} — produit fictif</p>
       <button class="btn primary" type="button" data-close-modal>Fermer</button>
     `;
     modal.classList.add("show");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
-    select("[data-close-modal]", modalBody)?.focus();
+    modalBody.parentElement.scrollTop = 0;
+    closeButton.focus({ preventScroll: true });
   };
 
   document.addEventListener("click", (event) => {
@@ -625,11 +653,11 @@ function initBubbles() {
   }
 
   const bubbles = [];
-  let width = window.innerWidth;
-  let height = window.innerHeight;
+  let width = 0;
+  let height = 0;
+  let pixelRatio = 0;
+  let resizePending = true;
   let animationFrame = 0;
-
-  const bubbleTotal = () => (window.innerWidth <= 700 ? 12 : 18);
 
   const createBubble = () => ({
     x: Math.random() * width,
@@ -639,50 +667,64 @@ function initBubbles() {
     drift: (Math.random() - 0.5) * 0.18,
   });
 
+  // The mobile browser toolbar can trigger several resizes per frame.
   const resize = () => {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    resizePending = false;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+    if (!nextWidth || !nextHeight ||
+        (width === nextWidth && height === nextHeight && pixelRatio === ratio)) return;
+    for (const bubble of bubbles) {
+      bubble.x *= nextWidth / width;
+      bubble.y *= nextHeight / height;
+    }
+    const firstDraw = width === 0;
+    width = nextWidth;
+    height = nextHeight;
+    pixelRatio = ratio;
+    const pixelsX = Math.round(width * ratio);
+    const pixelsY = Math.round(height * ratio);
+    if (canvas.width !== pixelsX) canvas.width = pixelsX;
+    if (canvas.height !== pixelsY) canvas.height = pixelsY;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const total = width <= 700 || (width <= 1000 && height <= 520) ? 8 : 18;
+    if (bubbles.length > total) bubbles.length = total;
+    while (bubbles.length < total) {
+      const bubble = createBubble();
+      if (firstDraw) bubble.y = Math.random() * height;
+      bubbles.push(bubble);
+    }
   };
 
-  const synchronizeBubbleCount = () => {
-    while (bubbles.length > bubbleTotal()) bubbles.pop();
-    while (bubbles.length < bubbleTotal()) bubbles.push(createBubble());
+  // Paint the highlight once, then reuse it at each bubble's size.
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 96;
+  const paint = sprite.getContext("2d");
+  const gradient = paint.createRadialGradient(34, 32, 2, 48, 48, 47);
+  gradient.addColorStop(0, "rgba(255,255,255,.82)");
+  gradient.addColorStop(.55, "rgba(171,229,255,.24)");
+  gradient.addColorStop(1, "rgba(255,170,215,.08)");
+  paint.fillStyle = gradient;
+  paint.arc(48, 48, 47, 0, Math.PI * 2);
+  paint.fill();
+  paint.strokeStyle = "rgba(255,255,255,.62)";
+  paint.lineWidth = 2;
+  paint.stroke();
+
+  const drawBubble = ({ x, y, radius }) => {
+    context.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
   };
 
-  const drawBubble = (bubble) => {
-    const gradient = context.createRadialGradient(
-      bubble.x - bubble.radius * 0.3,
-      bubble.y - bubble.radius * 0.35,
-      1,
-      bubble.x,
-      bubble.y,
-      bubble.radius,
-    );
-
-    gradient.addColorStop(0, "rgba(255,255,255,.82)");
-    gradient.addColorStop(0.55, "rgba(171,229,255,.24)");
-    gradient.addColorStop(1, "rgba(255,170,215,.08)");
-
-    context.beginPath();
-    context.fillStyle = gradient;
-    context.arc(bubble.x, bubble.y, bubble.radius, 0, Math.PI * 2);
-    context.fill();
-    context.strokeStyle = "rgba(255,255,255,.62)";
-    context.lineWidth = 1;
-    context.stroke();
-  };
-
-  const drawParticles = () => {
+  const drawParticles = (step) => {
+    if (!bubbleParticles.length) return;
     bubbleParticles = bubbleParticles.filter((particle) => particle.life > 0);
 
     bubbleParticles.forEach((particle) => {
-      particle.x += particle.velocityX;
-      particle.y += particle.velocityY;
-      particle.life -= 0.05;
+      particle.x += particle.velocityX * step;
+      particle.y += particle.velocityY * step;
+      particle.life -= 0.05 * step;
       context.globalAlpha = Math.max(0, particle.life);
       context.fillStyle = "rgba(255,255,255,.9)";
       context.beginPath();
@@ -693,29 +735,32 @@ function initBubbles() {
     context.globalAlpha = 1;
   };
 
-  const draw = () => {
+  // Keep the 60 Hz speed on faster displays and avoid repainting duplicate frames.
+  const interval = 1000 / 60;
+  let previous, nextPaint;
+  const draw = (now) => {
+    animationFrame = window.requestAnimationFrame(draw);
+    if (now < nextPaint - 0.5 && !resizePending) return;
+    const step = previous == null ? 1 : Math.min(2, (now - previous) / interval);
+    previous = now;
+    if (nextPaint < now - interval || nextPaint > now + 0.5) nextPaint = now;
+    nextPaint += interval;
+    if (resizePending) resize();
     context.clearRect(0, 0, width, height);
-    synchronizeBubbleCount();
 
     bubbles.forEach((bubble) => {
-      bubble.y -= bubble.speed;
-      bubble.x += bubble.drift;
+      bubble.y -= bubble.speed * step;
+      bubble.x += bubble.drift * step;
       if (bubble.y < bubble.radius * -2) Object.assign(bubble, createBubble());
       drawBubble(bubble);
     });
 
-    drawParticles();
-    animationFrame = window.requestAnimationFrame(draw);
+    drawParticles(step);
   };
 
-  resize();
-  synchronizeBubbleCount();
-  bubbles.forEach((bubble) => {
-    bubble.y = Math.random() * height;
-  });
-
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("resize", () => { resizePending = true; }, { passive: true });
   document.addEventListener("click", (event) => {
+    if (!animationFrame) return;
     if (
       event.target instanceof Element &&
       event.target.closest("a,button,input,textarea,label")
@@ -746,19 +791,29 @@ function initBubbles() {
     const [bubble] = bubbles.splice(index, 1);
     playPopSound();
     burst(bubble.x, bubble.y);
-    window.setTimeout(synchronizeBubbleCount, 500);
+    bubbles.push(createBubble());
   });
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && animationFrame) {
-      window.cancelAnimationFrame(animationFrame);
+  const synchronizeAnimation = () => {
+    const pause = document.hidden || reducedMotionQuery.matches ||
+      document.body.matches(".intro-active, .menu-open, .modal-open");
+    if (pause) {
+      if (!animationFrame) return;
+      cancelAnimationFrame(animationFrame);
       animationFrame = 0;
-    } else if (!document.hidden && !animationFrame) {
-      draw();
+      context.clearRect(0, 0, width, height);
+    } else if (!animationFrame) {
+      previous = null;
+      nextPaint = 0;
+      animationFrame = window.requestAnimationFrame(draw);
     }
+  };
+  new MutationObserver(synchronizeAnimation).observe(document.body, {
+    attributes: true, attributeFilter: ["class"],
   });
-
-  draw();
+  document.addEventListener("visibilitychange", synchronizeAnimation);
+  reducedMotionQuery.addEventListener("change", synchronizeAnimation);
+  synchronizeAnimation();
 }
 
 function init() {
@@ -773,18 +828,15 @@ function init() {
   initShopToggle();
   initProductModal();
   initDemoForm();
+  const soaps = select(".contact-soaps");
+  if (soaps && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      soaps.classList.toggle("paused", !entry.isIntersecting);
+    }, { rootMargin: "96px" }).observe(soaps);
+  }
   initBubbles();
 }
 
-function startWhenReady() {
-  if (document.querySelector("[data-include]")) {
-    document.addEventListener("includes:ready", init, { once: true });
-    return;
-  }
+document.addEventListener("DOMContentLoaded", init);
 
-  init();
-}
-
-document.addEventListener("DOMContentLoaded", startWhenReady);
-
-// Copyright RZU Informatique
+// Copyright © 2026 RZU Informatique.
