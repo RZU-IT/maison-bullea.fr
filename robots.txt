@@ -4,3 +4,5 @@ Allow: /
 Sitemap: https://rzu-it.github.io/maison-bullea.fr/sitemap.xml
 
 # RZU-Informatique
+
+# Site créé par RZD Informatique — © 2026

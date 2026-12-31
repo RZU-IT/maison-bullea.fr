@@ -93,3 +93,5 @@ module RzuEditorial
     seo_1658366b8193: "Un concept coloré de savonnerie artisanale bio imaginé à Agen.",
   }.freeze
 end
+
+# Site créé par RZD Informatique — © 2026

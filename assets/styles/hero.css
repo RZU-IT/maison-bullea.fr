@@ -12,7 +12,6 @@
   color: var(--white);
 }
 
-/* Cible de retour après l'intro. Les liens gardent leur focus clavier. */
 .hero:focus { outline: none; }
 
 .hero::before, .hero::after {
@@ -103,4 +102,4 @@
   box-shadow: 0 8px 32px var(--color-rgba-233-30-140-0-5-6c45e4);
 }
 
-/* Copyright © 2026 RZU Informatique. */
+/* Site créé par RZD Informatique — © 2026 */

@@ -1,5 +1,3 @@
-// Be careful when changing this website or this JavaScript file. Retest JavaScript regularly to catch regressions.
-
 "use strict";
 
 document.documentElement.classList.add("js");
@@ -104,7 +102,6 @@ function initNavigation() {
 
   const hero = select(".hero");
   if (hero) {
-    // The top margin also accounts for anchors just below the hero.
     const heroObserver = new IntersectionObserver(([entry]) => {
       document.body.classList.toggle("in-hero", entry.isIntersecting);
     }, { rootMargin: "-100px 0px 0px" });
@@ -313,7 +310,6 @@ function initHeroParallax() {
     if (event.pointerType !== "touch") reset();
   });
 
-  // Keep native scrolling and pinch zoom available over the photograph.
   const touch = (event) => {
     if (event.touches.length !== 1 || reducedMotionQuery.matches) return reset();
     if (event.target.closest("a")) return;
@@ -439,7 +435,6 @@ function initProductDeck() {
   const preview = select(".deck-preview", deck);
   let active = cards.findIndex((card) => card.classList.contains("active"));
 
-  // The descriptions share one grid cell, sized by the longest text at this width.
   const descriptions = cards.map((card, index) => {
     if (index === active) return previewText;
     const text = document.createElement("p");
@@ -449,7 +444,6 @@ function initProductDeck() {
     return text;
   });
 
-  // Decode the two other photos as the deck approaches the viewport.
   if ("IntersectionObserver" in window) {
     const warmup = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -483,7 +477,6 @@ function initProductDeck() {
       previewImage.alt = `Savon ${card.dataset.title}`;
       previewTitle.textContent = card.dataset.title;
 
-      // Keep the preview moving smoothly if another tap arrives mid-transition.
       if (!reducedMotionQuery.matches && !preview.getAnimations().length) {
         preview.animate(
           [{ opacity: .62, transform: "translateX(12px)" }, { opacity: 1, transform: "none" }],
@@ -667,7 +660,6 @@ function initBubbles() {
     drift: (Math.random() - 0.5) * 0.18,
   });
 
-  // The mobile browser toolbar can trigger several resizes per frame.
   const resize = () => {
     resizePending = false;
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -698,7 +690,6 @@ function initBubbles() {
     }
   };
 
-  // Paint the highlight once, then reuse it at each bubble's size.
   const sprite = document.createElement("canvas");
   sprite.width = sprite.height = 96;
   const paint = sprite.getContext("2d");
@@ -735,7 +726,6 @@ function initBubbles() {
     context.globalAlpha = 1;
   };
 
-  // Keep the 60 Hz speed on faster displays and avoid repainting duplicate frames.
   const interval = 1000 / 60;
   let previous, nextPaint;
   const draw = (now) => {
@@ -839,4 +829,4 @@ function init() {
 
 document.addEventListener("DOMContentLoaded", init);
 
-// Copyright © 2026 RZU Informatique.
+// Site créé par RZD Informatique — © 2026

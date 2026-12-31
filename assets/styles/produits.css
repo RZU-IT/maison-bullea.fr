@@ -181,7 +181,6 @@
     transform: translate(16%, -50%) rotate(8deg) scale(1) translateZ(8px);
   }
 
-  /* Keep the returning card behind the two crossing in front. */
   .deck-card.leaving { z-index: 20; }
   .deck-card::before { inset: 6%; }
   .deck-card::after { inset: 17% 20%; }
@@ -194,7 +193,6 @@
     padding: 16px;
     grid-template-columns: 40% minmax(0, 1fr);
   }
-  /* Keep the flower and the base of each bar inside the crop. */
   .deck-preview img {
     width: 100%;
     height: auto;
@@ -260,4 +258,4 @@
   .deck-preview h3 { font-size: .88rem; }
 }
 
-/* Copyright © 2026 RZU Informatique. */
+/* Site créé par RZD Informatique — © 2026 */
